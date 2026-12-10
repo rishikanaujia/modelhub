@@ -56,6 +56,45 @@ function IntakeCard({ intake }) {
   );
 }
 
+function NextStep({ data }) {
+  const { state, roles, accountId, stages } = data;
+  const who = (id) =>
+    id ? (
+      <Inline space="space.050" alignBlock="center">
+        <User accountId={id} />
+        {id === accountId && <Text weight="semibold">(you)</Text>}
+      </Inline>
+    ) : null;
+
+  if (state.status === 'ROLES_NOT_SET') {
+    return (
+      <SectionMessage appearance="information" title="Next: assign roles">
+        <Text>
+          Anyone who can edit this issue picks the model builder, SME, Model Validation and Product Owner. Tip: ask
+          the ModelHub Intake agent in Rovo to draft acceptance criteria first.
+        </Text>
+      </SectionMessage>
+    );
+  }
+  if (state.status === 'ACCEPTED') {
+    return (
+      <SectionMessage appearance="success" title="Accepted by SME, Model Validation and Product Owner">
+        <Text>
+          {data.documentation?.url
+            ? 'Ask the ModelHub Explainer agent in Rovo to explain these approved figures.'
+            : 'Next: ask the ModelHub Documentation agent in Rovo to write the Confluence page. The ModelHub Explainer agent can now quote these approved figures.'}
+        </Text>
+      </SectionMessage>
+    );
+  }
+  const stage = stages.find((s) => s.key === state.currentStage);
+  return (
+    <SectionMessage appearance="information" title={`Next: ${stage?.label ?? state.label}`}>
+      {who(roles?.[state.currentStage])}
+    </SectionMessage>
+  );
+}
+
 const cardStyle = xcss({
   padding: 'space.150',
   borderColor: 'color.border',
@@ -268,10 +307,15 @@ const App = () => {
 
       {errorAt === 'top' && <ErrorBanner error={error} />}
 
-      {data.changesRequested && (
-        <SectionMessage appearance="warning" title="Changes requested">
-          <Text>“{data.changesRequested.reason}”</Text>
+      {data.changesRequested ? (
+        <SectionMessage appearance="warning" title="Changes requested: model builder resubmits next">
+          <Stack space="space.050">
+            <Text>“{data.changesRequested.reason}”</Text>
+            {roles?.builder && <User accountId={roles.builder} />}
+          </Stack>
         </SectionMessage>
+      ) : (
+        <NextStep data={data} />
       )}
 
       <IntakeCard intake={data.intake} />
@@ -317,7 +361,7 @@ const App = () => {
                 {roles?.[r] ? <User accountId={roles[r]} /> : <Text>Not assigned</Text>}
               </Inline>
             ))}
-            {!viewer.canAssignRoles && (
+            {!viewer.canAssignRoles && data.stages.some((s) => s.approval) && (
               <Text size="small" color="color.text.subtlest">Roles are locked after the first approval.</Text>
             )}
           </Stack>
