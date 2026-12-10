@@ -36,6 +36,13 @@ const cardStyle = xcss({
   borderRadius: 'border.radius',
 });
 
+const ErrorBanner = ({ error }) =>
+  error ? (
+    <SectionMessage appearance="error">
+      <Text>{error}</Text>
+    </SectionMessage>
+  ) : null;
+
 const formatTime = (iso) => (iso ? iso.replace('T', ' ').slice(0, 16) + ' UTC' : '');
 
 function statusAppearance(state) {
@@ -71,7 +78,7 @@ function StageRow({ stage, roles, state }) {
   );
 }
 
-function RolesForm({ data, onSave, busy }) {
+function RolesForm({ data, onSave, busy, error }) {
   const [roles, setRoles] = useState(data.roles ?? {});
   const complete = ROLE_ORDER.every((r) => roles[r]);
   return (
@@ -88,6 +95,7 @@ function RolesForm({ data, onSave, busy }) {
       <Text size="small" color="color.text.subtle">
         Model Validation must be a different person from the model builder.
       </Text>
+      <ErrorBanner error={error} />
       <Inline>
         <LoadingButton appearance="primary" isLoading={busy} isDisabled={!complete} onClick={() => onSave(roles)}>
           Save roles
@@ -97,12 +105,21 @@ function RolesForm({ data, onSave, busy }) {
   );
 }
 
-function ReviewForm({ data, busy, run }) {
+function ReviewForm({ data, busy, run, error }) {
+  // Uncontrolled TextArea: a controlled value round-trips through the UI Kit bridge on
+  // every keystroke and drops characters when typing fast. Remount (new key) to clear it.
   const [reason, setReason] = useState('');
+  const [formKey, setFormKey] = useState(0);
   const { viewer, state } = data;
   if (!viewer.canApprove && !viewer.canRequestChanges && !viewer.canResubmit) return null;
 
-  const submit = (name, payload) => run(name, payload).then((ok) => ok && setReason(''));
+  const submit = (name, payload) =>
+    run(name, payload).then((ok) => {
+      if (ok) {
+        setReason('');
+        setFormKey((k) => k + 1);
+      }
+    });
   const title = viewer.canResubmit ? 'Resubmit for review' : `Your review: ${data.stages.find((s) => s.key === state.currentStage)?.label}`;
 
   return (
@@ -110,12 +127,13 @@ function ReviewForm({ data, busy, run }) {
       <Heading size="xsmall">{title}</Heading>
       <Label labelFor="reason">Reason (recorded in the audit log)</Label>
       <TextArea
+        key={formKey}
         id="reason"
         name="reason"
-        value={reason}
         placeholder={viewer.canResubmit ? 'What did you change?' : 'Why are you approving or asking for changes?'}
         onChange={(e) => setReason(e.target.value)}
       />
+      <ErrorBanner error={error} />
       <Inline space="space.100">
         {viewer.canApprove && (
           <LoadingButton appearance="primary" isLoading={busy} onClick={() => submit('approve', { stage: state.currentStage, reason })}>
@@ -168,12 +186,14 @@ function AuditTable({ audit }) {
 const App = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const [errorAt, setErrorAt] = useState(null);
   const [busy, setBusy] = useState(false);
   const [editingRoles, setEditingRoles] = useState(false);
 
   const run = async (name, payload) => {
     setBusy(true);
     setError(null);
+    setErrorAt(name === 'assignRoles' ? 'roles' : name === 'getModel' ? 'top' : 'review');
     try {
       const res = await invoke(name, payload);
       if (res.ok) {
@@ -218,9 +238,7 @@ const App = () => {
         </Inline>
       </Stack>
 
-      {error && (
-        <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>
-      )}
+      {errorAt === 'top' && <ErrorBanner error={error} />}
 
       {data.changesRequested && (
         <SectionMessage appearance="warning" title="Changes requested">
@@ -250,6 +268,7 @@ const App = () => {
           <RolesForm
             data={data}
             busy={busy}
+            error={errorAt === 'roles' ? error : null}
             onSave={(r) => run('assignRoles', { roles: r }).then((ok) => ok && setEditingRoles(false))}
           />
         ) : (
@@ -274,7 +293,7 @@ const App = () => {
         ))}
       </Stack>
 
-      <ReviewForm data={data} busy={busy} run={run} />
+      <ReviewForm data={data} busy={busy} run={run} error={errorAt === 'review' ? error : null} />
 
       <Stack space="space.100">
         <Heading size="xsmall">Audit log</Heading>
