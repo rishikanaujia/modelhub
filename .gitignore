@@ -9,3 +9,7 @@ build/
 __pycache__/
 .idea/
 .vscode/
+
+# Vendored Forge skills (Apache-2.0, kept locally, not part of this project)
+.claude/skills/
+.github/skills/

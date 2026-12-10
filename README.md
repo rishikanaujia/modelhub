@@ -31,13 +31,6 @@ modelhub/
     └── screens/*.dc.html      source of the 10 UI screens (Design Component format)
 ```
 
-## Live artifacts (claude.ai)
-
-- UI design canvas (10 screens): https://claude.ai/artifact/8cs9t7wgcQjv1BvGSEnmRH
-- Agent fleet whiteboard: https://claude.ai/artifact/9kUCuRbB1PC6wMNuP7Wbg6
-- Roles & products spreadsheet: https://claude.ai/artifact/3ecWf3KSPzYaqe17KyVbmp
-- UI features doc: https://claude.ai/artifact/NcFJzDbLAMoKpzFJGNbZCT
-
 ## Starting point
 
 ZiStats (`../zistats_new`) already has the agent workflow engine, approval points, sandboxed code execution, Langfuse tracing and computed number checks. ModelHub adds the banking layer on top: survival and deposit-beta models, a model-risk register, role-based sign-off, drift monitoring and regulatory content. See `docs/zistats-reuse.md`.
