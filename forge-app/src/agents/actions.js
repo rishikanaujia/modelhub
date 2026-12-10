@@ -8,7 +8,7 @@ import api, { authorize, route } from '@forge/api';
 import { deriveState } from '../governance';
 import { getRecord, saveRecord, getApprovals, appendAudit, listAudit } from '../store';
 import { SAMPLE_MODEL } from '../sampleData';
-import { adfToText, cleanIntake, approvedFigures, buildDocPage, docTitle } from './content';
+import { adfToText, cleanIntake, approvedFigures, buildDocPage, docTitle, chooseDocSpace } from './content';
 
 export const DEFAULT_DOC_SPACE_KEY = 'MD';
 
@@ -126,12 +126,13 @@ export const saveIntake = wrap(async (payload, context) => {
 
 // ---- Documentation agent -------------------------------------------------------
 
-async function confluenceSpaceId(spaceKey) {
-  const res = await api.asApp().requestConfluence(route`/wiki/api/v2/spaces?keys=${spaceKey}`);
-  if (!res.ok) throw new ActionError(`Could not look up Confluence space ${spaceKey} (HTTP ${res.status}).`);
-  const space = (await res.json()).results?.[0];
-  if (!space) throw new ActionError(`Confluence space ${spaceKey} does not exist.`);
-  return space.id;
+async function pickSpace(requestedKey) {
+  const res = await api.asApp().requestConfluence(route`/wiki/api/v2/spaces?status=current&limit=100`);
+  if (!res.ok) throw new ActionError(`Could not list Confluence spaces (HTTP ${res.status}). Is the app connected to Confluence?`);
+  const spaces = (await res.json()).results ?? [];
+  const choice = chooseDocSpace({ requestedKey, defaultKey: DEFAULT_DOC_SPACE_KEY, spaces });
+  if (choice.error) throw new ActionError(choice.error);
+  return choice;
 }
 
 async function createPage(spaceId, title, value) {
@@ -146,8 +147,8 @@ export const createModelDoc = wrap(async (payload, context) => {
   const accountId = actorFrom(context);
   const issue = await resolveIssue(payload);
   if (!(await canBrowse(issue.id))) throw new ActionError(`You do not have access to ${issue.key}.`);
-  const spaceKey = String(payload.spaceKey || DEFAULT_DOC_SPACE_KEY).trim().toUpperCase();
-  if (!/^[A-Z0-9]{1,255}$/.test(spaceKey)) throw new ActionError('Space key should be letters and numbers only.');
+  const requestedKey = payload.spaceKey ? String(payload.spaceKey).trim().toUpperCase() : null;
+  if (requestedKey && !/^~?[A-Z0-9]{1,255}$/.test(requestedKey)) throw new ActionError('Space key should be letters and numbers only.');
 
   const { record, approvals, model, state } = await loadIssueState(issue.id);
   const audit = await listAudit(issue.id);
@@ -164,7 +165,9 @@ export const createModelDoc = wrap(async (payload, context) => {
     generatedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
   });
 
-  const spaceId = await confluenceSpaceId(spaceKey);
+  const { space, note } = await pickSpace(requestedKey);
+  const spaceId = space.id;
+  const spaceKey = space.key;
   let title = docTitle({ issueKey: issue.key, model, accepted });
   let res = await createPage(spaceId, title, value);
   if (res.status === 400 || res.status === 409) {
@@ -187,7 +190,7 @@ export const createModelDoc = wrap(async (payload, context) => {
   });
   await appendAudit(issue.id, { action: 'DOC_CREATED', accountId, role: 'via Documentation agent', reason: `Confluence page: ${title}` });
 
-  return { ok: true, issueKey: issue.key, title, url, draft: !accepted, status: state.label };
+  return { ok: true, issueKey: issue.key, title, url, space: `${space.name} (${spaceKey})`, note, draft: !accepted, status: state.label };
 });
 
 // ---- Explainer agent -----------------------------------------------------------

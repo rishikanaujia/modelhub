@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adfToText, cleanIntake, approvedFigures, buildDocPage, docTitle, esc, fmtTime } from '../src/agents/content.js';
+import { adfToText, cleanIntake, approvedFigures, buildDocPage, docTitle, esc, fmtTime, chooseDocSpace } from '../src/agents/content.js';
 import { deriveState } from '../src/governance.js';
 import { SAMPLE_MODEL } from '../src/sampleData.js';
 
@@ -79,4 +79,29 @@ test('fmtTime renders ISO timestamps as minute-precision UTC', () => {
   assert.equal(fmtTime('2026-12-10T15:24:53.882Z'), '2026-12-10 15:24 UTC');
   assert.equal(fmtTime(undefined), '');
   assert.equal(fmtTime('not a date'), 'not a date');
+});
+
+test('chooseDocSpace: requested key must exist, default preferred, else first team space with a note', () => {
+  const spaces = [
+    { id: '1', key: '~abc', name: 'Personal', type: 'personal' },
+    { id: '2', key: 'ZED', name: 'Zed team', type: 'global' },
+    { id: '3', key: 'DS', name: 'Data Science', type: 'global' },
+  ];
+  // explicit key that exists
+  assert.equal(chooseDocSpace({ requestedKey: 'ZED', defaultKey: 'MD', spaces }).space.id, '2');
+  // explicit key that does not exist: error listing team spaces, never silently elsewhere
+  const missing = chooseDocSpace({ requestedKey: 'NOPE', defaultKey: 'MD', spaces });
+  assert.match(missing.error, /NOPE does not exist/);
+  assert.match(missing.error, /DS \(Data Science\)/);
+  // default exists
+  const withMd = [...spaces, { id: '4', key: 'MD', name: 'Model Documentation', type: 'global' }];
+  const d = chooseDocSpace({ requestedKey: null, defaultKey: 'MD', spaces: withMd });
+  assert.equal(d.space.id, '4');
+  assert.equal(d.note, null);
+  // no default: first global space by name (Data Science before Zed team), with a note; never personal
+  const f = chooseDocSpace({ requestedKey: null, defaultKey: 'MD', spaces });
+  assert.equal(f.space.key, 'DS');
+  assert.match(f.note, /No "MD" space found/);
+  // no team spaces at all
+  assert.match(chooseDocSpace({ requestedKey: null, defaultKey: 'MD', spaces: [spaces[0]] }).error, /no team space/);
 });
