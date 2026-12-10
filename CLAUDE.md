@@ -31,7 +31,7 @@ The existing engine is ZiStats at `../zistats_new` (FastAPI + Celery, agent work
 Keep scope small enough to demo end to end in under 5 minutes: request -> intake agent -> panel -> SME and Validation approvals -> PO accepts -> documentation agent writes Confluence page -> explainer answers a question.
 
 ## Working rules
-- Node 20/22, Forge CLI (`npm install -g @forge/cli`). Commands: `forge create`, `forge deploy`, `forge install` (site: rishi-modelhub.atlassian.net), `forge tunnel` for live dev, `forge lint` before deploy.
+- Node 24 (app runtime is nodejs24.x), Forge CLI (`npm install -g @forge/cli`). Commands: `forge create`, `forge deploy`, `forge install` (site: rishi-modelhub.atlassian.net), `forge tunnel` for live dev, `forge lint` before deploy.
 - Never commit secrets: Forge credentials, API tokens, `.env` files. Rishi runs `forge login` himself.
 - Ask Rishi before: deploying to production environment, changing repo visibility, publishing to Marketplace, or anything that spends money.
 - Commit small, working steps with clear messages; push to `origin main`.
