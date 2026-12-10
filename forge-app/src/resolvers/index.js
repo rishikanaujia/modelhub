@@ -65,6 +65,8 @@ async function view(issue, accountId) {
     model: record?.model ?? SAMPLE_MODEL,
     roles: record?.roles ?? null,
     changesRequested: record?.changesRequested ?? null,
+    intake: record?.intake ?? null,
+    documentation: record?.documentation ?? null,
     stages: STAGES.map((s) => ({ ...s, approval: approvals[s.key] ?? null })),
     roleLabels: ROLE_LABELS,
     state: deriveState(record, approvals),

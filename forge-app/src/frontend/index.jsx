@@ -6,6 +6,7 @@ import ForgeReconciler, {
   Heading,
   Inline,
   Label,
+  Link,
   LoadingButton,
   Lozenge,
   SectionMessage,
@@ -26,7 +27,34 @@ const ACTION_LABELS = {
   APPROVED: 'Approved',
   CHANGES_REQUESTED: 'Changes requested',
   RESUBMITTED: 'Resubmitted',
+  INTAKE_DRAFTED: 'Intake drafted (AI)',
+  DOC_CREATED: 'Documentation created (AI)',
 };
+
+function IntakeCard({ intake }) {
+  if (!intake) return null;
+  return (
+    <Stack space="space.100">
+      <Inline space="space.100" alignBlock="center">
+        <Heading size="xsmall">Acceptance criteria</Heading>
+        <Lozenge appearance="discovery">AI draft</Lozenge>
+      </Inline>
+      <Text>
+        Suggested priority: <Lozenge appearance="moved">{intake.suggestedPriority}</Lozenge>{' '}
+        {intake.priorityReason}
+      </Text>
+      {intake.regulatoryDeadline && <Text>Regulatory deadline: {intake.regulatoryDeadline}</Text>}
+      <Stack space="space.050">
+        {intake.acceptanceCriteria.map((c, i) => (
+          <Text key={i}>{`${i + 1}. ${c}`}</Text>
+        ))}
+      </Stack>
+      <Text size="small" color="color.text.subtlest">
+        Drafted by the Intake agent. The Product Owner confirms priority and scope.
+      </Text>
+    </Stack>
+  );
+}
 
 const cardStyle = xcss({
   padding: 'space.150',
@@ -243,6 +271,16 @@ const App = () => {
       {data.changesRequested && (
         <SectionMessage appearance="warning" title="Changes requested">
           <Text>“{data.changesRequested.reason}”</Text>
+        </SectionMessage>
+      )}
+
+      <IntakeCard intake={data.intake} />
+
+      {data.documentation?.url && (
+        <SectionMessage appearance="success" title="Model documentation">
+          <Link href={data.documentation.url} openNewTab>
+            {data.documentation.title}
+          </Link>
         </SectionMessage>
       )}
 

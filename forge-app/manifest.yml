@@ -7,19 +7,140 @@ modules:
       render: native
       title: ModelHub
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: modelhub-intake-agent
+      name: ModelHub Intake
+      description: Turns a model request into testable acceptance criteria and a suggested priority (regulatory deadlines first). Drafts only; the Product Owner decides.
+      prompt: resource:prompts;intake.txt
+      conversationStarters:
+        - Draft acceptance criteria and a priority for this model request
+        - Is this request tied to a regulatory deadline?
+      actions:
+        - get-model-request
+        - save-intake
+    - key: modelhub-documentation-agent
+      name: ModelHub Documentation
+      description: Writes a model documentation page to Confluence from the approval record stored on a Jira model request. Figures come from stored data, never from AI.
+      prompt: resource:prompts;documentation.txt
+      conversationStarters:
+        - Create the model documentation page for this request
+      actions:
+        - create-model-doc
+    - key: modelhub-explainer-agent
+      name: ModelHub Explainer
+      description: Answers questions about a model's results in plain English using only figures that have passed SME, Model Validation and Product Owner approval.
+      prompt: resource:prompts;explainer.txt
+      conversationStarters:
+        - Which product has the highest deposit beta?
+        - Explain these results for ALCO in two sentences
+        - Are these figures approved?
+      actions:
+        - get-approved-figures
+
+  action:
+    - key: get-model-request
+      name: Get model request
+      function: getModelRequest
+      actionVerb: GET
+      description: |
+        Read the model request on the current Jira issue: summary, description, due date, current priority, approval status and any intake already saved.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as MH-1. Only needed if the user is not viewing the issue.
+    - key: save-intake
+      name: Save intake draft
+      function: saveIntake
+      actionVerb: UPDATE
+      description: |
+        Save the confirmed acceptance criteria and suggested priority on the model request as an AI draft. Only call after the user has confirmed the draft.
+      inputs:
+        acceptanceCriteria:
+          title: Acceptance criteria
+          type: string
+          required: true
+          description: The acceptance criteria, one per line.
+        suggestedPriority:
+          title: Suggested priority
+          type: string
+          required: true
+          description: One of Highest, High, Medium, Low.
+        priorityReason:
+          title: Priority reason
+          type: string
+          required: true
+          description: One sentence explaining the priority, regulatory deadline first.
+        regulatoryDeadline:
+          title: Regulatory deadline
+          type: string
+          required: false
+          description: The regulatory deadline named in the request, if any. Never invent one.
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as MH-1. Only needed if the user is not viewing the issue.
+    - key: create-model-doc
+      name: Create model documentation page
+      function: createModelDoc
+      actionVerb: CREATE
+      description: |
+        Create a Confluence model documentation page from the approval record stored on the model request (model, results, roles, approval chain, audit trail).
+      inputs:
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Confluence space key to write to. Leave empty to use the default ModelHub documentation space.
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as MH-1. Only needed if the user is not viewing the issue.
+    - key: get-approved-figures
+      name: Get approved figures
+      function: getApprovedFigures
+      actionVerb: GET
+      description: |
+        Get the model's status and, only if SME, Model Validation and Product Owner have all approved, its stored figures. Use for any question about results.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as MH-1. Only needed if the user is not viewing the issue.
+
   function:
     - key: resolver
       handler: index.handler
+    - key: getModelRequest
+      handler: index.getModelRequest
+    - key: saveIntake
+      handler: index.saveIntake
+    - key: createModelDoc
+      handler: index.createModelDoc
+    - key: getApprovedFigures
+      handler: index.getApprovedFigures
+
 resources:
   - key: main
     path: src/frontend/index.jsx
+  - key: prompts
+    path: prompts
+
 app:
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/7e6f1d35-ceef-4548-9bd3-ab772a1ddde2
+
 permissions:
   scopes:
     - storage:app
     - read:jira-work
+    - read:space:confluence
+    - write:page:confluence
