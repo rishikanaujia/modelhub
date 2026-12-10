@@ -36,10 +36,19 @@ All model figures in the app are illustrative sample data.
 - Scopes: `storage:app`, `read:jira-work`, `read:space:confluence`, `write:page:confluence`.
 - Tests: 17 unit tests (`npm test`) over governance rules and the agent content builders.
 
+## Rules that shape the submission (from codegeist2026.devpost.com/rules)
+- "The Project must be capable of being successfully installed in a judge's test environment via an installation link" and must "function as depicted in the video". The install link is mandatory; a demo login cannot replace it.
+- Instructions must cover "all configuration steps" in a judge's environment.
+- Video under 5 minutes, public on YouTube.
+- Submission deadline 22 Dec 2026 12:00 PT. Judging 5 Jan to 3 Feb 2027: keep the production version and link working until then.
+
 ## Install for judges
 - Installation link: copy from the developer console, Distribution page (Sharing with anyone is on). Paste it into the Devpost form.
 - The link installs the production version deployed at the time shown on that page. After a new production deploy, check whether the link needs **Generate new link**.
 - After installing: Jira is installed first; then connect Confluence when prompted (needed for the Documentation agent). Create a Confluence space with key `MD`, or name a space when asking the Documentation agent.
+- Rovo must be enabled on the site (Atlassian Administration, Rovo settings).
+- Judges need **two people** to run the full approval chain: Model Validation must differ from the model builder (separation of duties). Invite a second user (free sites allow this), make them model builder, and use your own account for SME, Validation and Product Owner. The second user only needs to act if Validation requests changes.
+- Add the panel on any issue: apps button under the title, then **ModelHub**.
 - Privacy policy: https://github.com/rishikanaujia/modelhub/blob/main/PRIVACY.md. Support: https://github.com/rishikanaujia/modelhub/issues
 
 ## Install steps (developer)
