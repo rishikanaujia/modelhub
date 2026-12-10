@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adfToText, cleanIntake, approvedFigures, buildDocPage, docTitle, esc } from '../src/agents/content.js';
+import { adfToText, cleanIntake, approvedFigures, buildDocPage, docTitle, esc, fmtTime } from '../src/agents/content.js';
 import { deriveState } from '../src/governance.js';
 import { SAMPLE_MODEL } from '../src/sampleData.js';
 
@@ -47,6 +47,7 @@ test('explainer gets stored figures, flagged as sample data, after acceptance', 
   assert.deepEqual(out.figures.map((f) => f.value), [0.42, 0.61, 0.55, 0.12]);
   assert.equal(out.sampleData, true);
   assert.match(out.note, /SAMPLE DATA/);
+  assert.match(out.answerRules, /Do not compute any new number/);
 });
 
 test('doc page uses stored figures and escapes text', () => {
@@ -72,4 +73,10 @@ test('doc title and banner mark drafts', () => {
   const html = buildDocPage({ issueKey: 'MH-1', record, approvals, audit: [], state, model: SAMPLE_MODEL, generatedAt: 'now' });
   assert.ok(html.includes('Draft.'));
   assert.equal(esc(`<"&'>`), '&lt;&quot;&amp;&#39;&gt;');
+});
+
+test('fmtTime renders ISO timestamps as minute-precision UTC', () => {
+  assert.equal(fmtTime('2026-12-10T15:24:53.882Z'), '2026-12-10 15:24 UTC');
+  assert.equal(fmtTime(undefined), '');
+  assert.equal(fmtTime('not a date'), 'not a date');
 });

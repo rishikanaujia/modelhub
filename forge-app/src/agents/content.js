@@ -78,10 +78,19 @@ export function approvedFigures({ issueKey, record, approvals, state, model }) {
     note: model.isSampleData
       ? 'These are illustrative SAMPLE DATA figures, not real bank results. Say so when quoting them.'
       : 'Approved figures.',
+    answerRules:
+      'Quote these values exactly. Do not compute any new number: no averages, totals, differences, percentages, or applying a beta to a rate change or scenario. For scenarios, refer the user to the model owner.',
   };
 }
 
 // ---- Confluence storage format -------------------------------------------------
+
+export function fmtTime(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+}
 
 export function esc(value) {
   return String(value ?? '')
@@ -125,10 +134,10 @@ export function buildDocPage({ issueKey, issueUrl, record, approvals, audit, sta
   const parts = [];
 
   if (model.isSampleData) {
-    parts.push(macro('warning', '<p><strong>Sample data.</strong> All figures on this page are illustrative and are not real bank results.</p>'));
+    parts.push(macro('note', '<p><strong>Sample data.</strong> All figures on this page are illustrative and are not real bank results.</p>'));
   }
   if (!accepted) {
-    parts.push(macro('note', `<p><strong>Draft.</strong> This model has not completed approval (status: ${esc(state.label)}).</p>`));
+    parts.push(macro('warning', `<p><strong>Draft.</strong> This model has not completed approval (status: ${esc(state.label)}).</p>`));
   }
 
   parts.push('<h2>Overview</h2>');
@@ -162,14 +171,14 @@ export function buildDocPage({ issueKey, issueUrl, record, approvals, audit, sta
   parts.push(
     table(['Stage', 'Approved by', 'When', 'Reason'], STAGES.map((s) => {
       const a = approvals[s.key];
-      return [esc(s.label), a ? user(a.accountId) : '<em>Pending</em>', esc(a?.at ?? ''), esc(a?.reason ?? '')];
+      return [esc(s.label), a ? user(a.accountId) : '<em>Pending</em>', esc(fmtTime(a?.at)), esc(a?.reason ?? '')];
     }))
   );
 
   parts.push('<h2>Audit trail</h2>');
   parts.push(
     table(['When', 'Who', 'Action', 'Reason'], audit.map((e) => [
-      esc(e.at),
+      esc(fmtTime(e.at)),
       user(e.accountId),
       esc(`${ACTION_LABELS[e.action] ?? e.action}${e.role ? ` (${e.role})` : ''}`),
       esc(e.reason ?? ''),

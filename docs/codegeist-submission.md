@@ -14,8 +14,14 @@ TODO
   - Each stage is approved once: approvals are written to Forge KVS with `keyPolicy: FAIL_IF_EXISTS`.
   - Every action needs a reason and goes to an append-only audit log (one KVS key per event, never updated or deleted).
 - Rules live in `src/governance.js` (pure functions, unit-tested with `node --test`).
-- Scopes: `storage:app`, `read:jira-work`.
-- Planned: `rovo:agent` + `rovo:action` (intake, documentation, explainer).
+- Three Rovo agents (`rovo:agent`) with four actions (`action` modules), prompts in `forge-app/prompts/`:
+  - **Intake**: reads the request (`get-model-request`), drafts testable acceptance criteria and a priority (regulatory deadline first), shows the draft, and saves it only after the user confirms (`save-intake`). Saved as an "AI draft" and locked once review starts.
+  - **Documentation**: `create-model-doc` builds a Confluence page (v2 pages API) directly from stored data: model, results, roles as @mentions, approval chain, full audit trail. No AI-written figures. The page is marked DRAFT unless the model is accepted, and a sample-data banner is shown.
+  - **Explainer**: `get-approved-figures` returns figures only after SME, Validation and PO have all approved. Before that it returns status only, so the agent has no numbers to quote. After approval the agent quotes the stored values exactly and refuses to compute new ones (averages, rate-scenario pass-through).
+  - Every action takes the issue from Rovo context and checks the calling user's own Jira permission (`authorize()`: browse for reads, edit for writes). Agent writes go to the same append-only audit log.
+- Panel shows the intake draft and a link to the documentation page.
+- Scopes: `storage:app`, `read:jira-work`, `read:space:confluence`, `write:page:confluence`.
+- Tests: 17 unit tests (`npm test`) over governance rules and the agent content builders.
 
 ## Install steps (developer)
 ```
@@ -23,8 +29,12 @@ cd forge-app
 npm install
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
+forge install -e development --site <your-site>.atlassian.net --product confluence
 ```
-Open any Jira issue; the **ModelHub** panel appears under the issue's apps.
+- Create a Confluence space with key `MD` (Model Documentation), or tell the Documentation agent which space key to use.
+- Rovo must be enabled on the site.
+- Open any Jira issue, then use the apps button under the title and choose **ModelHub** to add the panel.
+- In Rovo chat, pick **ModelHub Intake**, **ModelHub Documentation** or **ModelHub Explainer**.
 
 ## Demo video script
 TODO
