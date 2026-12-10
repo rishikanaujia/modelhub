@@ -1,26 +1,285 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Heading, Text, Lozenge, Stack, SectionMessage } from '@forge/react';
+import ForgeReconciler, {
+  Box,
+  Button,
+  DynamicTable,
+  Heading,
+  Inline,
+  Label,
+  LoadingButton,
+  Lozenge,
+  SectionMessage,
+  Spinner,
+  Stack,
+  Text,
+  TextArea,
+  User,
+  UserPicker,
+  xcss,
+} from '@forge/react';
 import { invoke } from '@forge/bridge';
 
-const App = () => {
-  const [model, setModel] = useState(null);
+const ROLE_ORDER = ['builder', 'sme', 'validation', 'po'];
 
-  useEffect(() => {
-    invoke('getModel').then(setModel);
-  }, []);
+const ACTION_LABELS = {
+  ROLES_ASSIGNED: 'Roles assigned',
+  APPROVED: 'Approved',
+  CHANGES_REQUESTED: 'Changes requested',
+  RESUBMITTED: 'Resubmitted',
+};
 
-  if (!model) return <Text>Loading…</Text>;
+const cardStyle = xcss({
+  padding: 'space.150',
+  borderColor: 'color.border',
+  borderWidth: 'border.width',
+  borderStyle: 'solid',
+  borderRadius: 'border.radius',
+});
+
+const formatTime = (iso) => (iso ? iso.replace('T', ' ').slice(0, 16) + ' UTC' : '');
+
+function statusAppearance(state) {
+  if (state.status === 'ACCEPTED') return 'success';
+  if (state.status === 'CHANGES_REQUESTED') return 'moved';
+  if (state.status === 'ROLES_NOT_SET') return 'default';
+  return 'inprogress';
+}
+
+function StageRow({ stage, roles, state }) {
+  const assignee = roles?.[stage.key];
+  let lozenge = <Lozenge>Waiting</Lozenge>;
+  if (stage.approval) lozenge = <Lozenge appearance="success">Approved</Lozenge>;
+  else if (state.currentStage === stage.key && state.changesRequested)
+    lozenge = <Lozenge appearance="moved">Changes requested</Lozenge>;
+  else if (state.currentStage === stage.key) lozenge = <Lozenge appearance="inprogress">Current</Lozenge>;
+
+  return (
+    <Box xcss={cardStyle}>
+      <Stack space="space.050">
+        <Inline space="space.100" alignBlock="center" spread="space-between">
+          <Text weight="semibold">{stage.label}</Text>
+          {lozenge}
+        </Inline>
+        {assignee ? <User accountId={assignee} /> : <Text color="color.text.subtlest">Not assigned</Text>}
+        {stage.approval && (
+          <Text size="small" color="color.text.subtle">
+            {formatTime(stage.approval.at)}: “{stage.approval.reason}”
+          </Text>
+        )}
+      </Stack>
+    </Box>
+  );
+}
+
+function RolesForm({ data, onSave, busy }) {
+  const [roles, setRoles] = useState(data.roles ?? {});
+  const complete = ROLE_ORDER.every((r) => roles[r]);
+  return (
+    <Stack space="space.100">
+      {ROLE_ORDER.map((r) => (
+        <UserPicker
+          key={r}
+          name={r}
+          label={data.roleLabels[r]}
+          defaultValue={data.roles?.[r]}
+          onChange={(user) => setRoles((prev) => ({ ...prev, [r]: user?.id }))}
+        />
+      ))}
+      <Text size="small" color="color.text.subtle">
+        Model Validation must be a different person from the model builder.
+      </Text>
+      <Inline>
+        <LoadingButton appearance="primary" isLoading={busy} isDisabled={!complete} onClick={() => onSave(roles)}>
+          Save roles
+        </LoadingButton>
+      </Inline>
+    </Stack>
+  );
+}
+
+function ReviewForm({ data, busy, run }) {
+  const [reason, setReason] = useState('');
+  const { viewer, state } = data;
+  if (!viewer.canApprove && !viewer.canRequestChanges && !viewer.canResubmit) return null;
+
+  const submit = (name, payload) => run(name, payload).then((ok) => ok && setReason(''));
+  const title = viewer.canResubmit ? 'Resubmit for review' : `Your review: ${data.stages.find((s) => s.key === state.currentStage)?.label}`;
 
   return (
     <Stack space="space.100">
-      <Heading size="small">{model.name}</Heading>
-      <Text>
-        Status: <Lozenge appearance="inprogress">{model.status}</Lozenge>
-      </Text>
-      <Text>Approval chain: SME → Model Validation → Product Owner</Text>
-      <SectionMessage appearance="information">
-        <Text>Sample data. Approval gates are coming next.</Text>
-      </SectionMessage>
+      <Heading size="xsmall">{title}</Heading>
+      <Label labelFor="reason">Reason (recorded in the audit log)</Label>
+      <TextArea
+        id="reason"
+        name="reason"
+        value={reason}
+        placeholder={viewer.canResubmit ? 'What did you change?' : 'Why are you approving or asking for changes?'}
+        onChange={(e) => setReason(e.target.value)}
+      />
+      <Inline space="space.100">
+        {viewer.canApprove && (
+          <LoadingButton appearance="primary" isLoading={busy} onClick={() => submit('approve', { stage: state.currentStage, reason })}>
+            Approve
+          </LoadingButton>
+        )}
+        {viewer.canRequestChanges && (
+          <Button appearance="warning" isDisabled={busy} onClick={() => submit('requestChanges', { stage: state.currentStage, reason })}>
+            Request changes
+          </Button>
+        )}
+        {viewer.canResubmit && (
+          <LoadingButton appearance="primary" isLoading={busy} onClick={() => submit('resubmit', { reason })}>
+            Resubmit
+          </LoadingButton>
+        )}
+      </Inline>
+    </Stack>
+  );
+}
+
+function AuditTable({ audit }) {
+  const head = {
+    cells: [
+      { key: 'when', content: 'When' },
+      { key: 'who', content: 'Who' },
+      { key: 'what', content: 'Action' },
+      { key: 'why', content: 'Reason' },
+    ],
+  };
+  const rows = [...audit].reverse().map((e) => ({
+    key: e.id,
+    cells: [
+      { key: 'when', content: formatTime(e.at) },
+      { key: 'who', content: <User accountId={e.accountId} /> },
+      { key: 'what', content: `${ACTION_LABELS[e.action] ?? e.action}${e.role ? ` (${e.role})` : ''}` },
+      { key: 'why', content: e.reason ?? '' },
+    ],
+  }));
+  return (
+    <DynamicTable
+      head={head}
+      rows={rows}
+      rowsPerPage={5}
+      emptyView={<Text>No activity yet.</Text>}
+    />
+  );
+}
+
+const App = () => {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [editingRoles, setEditingRoles] = useState(false);
+
+  const run = async (name, payload) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await invoke(name, payload);
+      if (res.ok) {
+        setData(res);
+        return true;
+      }
+      setError(res.error);
+      return false;
+    } catch (e) {
+      setError('Could not reach ModelHub. Try again.');
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    run('getModel');
+  }, []);
+
+  if (!data) {
+    return error ? (
+      <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>
+    ) : (
+      <Spinner label="Loading model" />
+    );
+  }
+
+  const { model, state, viewer, roles } = data;
+  const showRolesForm = viewer.canAssignRoles && (!roles || editingRoles);
+
+  return (
+    <Stack space="space.200">
+      <Stack space="space.050">
+        <Inline space="space.100" alignBlock="center">
+          <Heading size="small">{model.name}</Heading>
+          {model.isSampleData && <Lozenge appearance="new">Sample data</Lozenge>}
+        </Inline>
+        <Inline space="space.100" alignBlock="center">
+          <Text color="color.text.subtle">{model.type} · v{model.version}</Text>
+          <Lozenge appearance={statusAppearance(state)} isBold>{state.label}</Lozenge>
+        </Inline>
+      </Stack>
+
+      {error && (
+        <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>
+      )}
+
+      {data.changesRequested && (
+        <SectionMessage appearance="warning" title="Changes requested">
+          <Text>“{data.changesRequested.reason}”</Text>
+        </SectionMessage>
+      )}
+
+      <Stack space="space.100">
+        <Heading size="xsmall">Results (sample data)</Heading>
+        <DynamicTable
+          head={{ cells: [{ key: 'p', content: 'Product' }, { key: 'b', content: 'Deposit beta' }] }}
+          rows={model.results.map((r) => ({
+            key: r.product,
+            cells: [{ key: 'p', content: r.product }, { key: 'b', content: r.beta.toFixed(2) }],
+          }))}
+        />
+      </Stack>
+
+      <Stack space="space.100">
+        <Inline spread="space-between" alignBlock="center">
+          <Heading size="xsmall">Roles</Heading>
+          {viewer.canAssignRoles && roles && !editingRoles && (
+            <Button appearance="subtle" onClick={() => setEditingRoles(true)}>Edit roles</Button>
+          )}
+        </Inline>
+        {showRolesForm ? (
+          <RolesForm
+            data={data}
+            busy={busy}
+            onSave={(r) => run('assignRoles', { roles: r }).then((ok) => ok && setEditingRoles(false))}
+          />
+        ) : (
+          <Stack space="space.050">
+            {ROLE_ORDER.map((r) => (
+              <Inline key={r} space="space.100" alignBlock="center">
+                <Text color="color.text.subtle">{data.roleLabels[r]}:</Text>
+                {roles?.[r] ? <User accountId={roles[r]} /> : <Text>Not assigned</Text>}
+              </Inline>
+            ))}
+            {!viewer.canAssignRoles && (
+              <Text size="small" color="color.text.subtlest">Roles are locked after the first approval.</Text>
+            )}
+          </Stack>
+        )}
+      </Stack>
+
+      <Stack space="space.100">
+        <Heading size="xsmall">Approval chain</Heading>
+        {data.stages.map((s) => (
+          <StageRow key={s.key} stage={s} roles={roles} state={state} />
+        ))}
+      </Stack>
+
+      <ReviewForm data={data} busy={busy} run={run} />
+
+      <Stack space="space.100">
+        <Heading size="xsmall">Audit log</Heading>
+        <AuditTable audit={data.audit} />
+      </Stack>
     </Stack>
   );
 };
