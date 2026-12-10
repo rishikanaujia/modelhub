@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stress scenario builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F6F8}
+a{color:#0F766E}a:hover{color:#115E59}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E5E7EB;border-radius:10px;background:#fff}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:left;font-size:14px}
+.t thead th{background:#F9FAFB;font-size:12px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:.04em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6F8">
+<nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #0F766E"></div><div><div style="font-weight: 700; font-size: 16px">ModelHub</div><div style="font-size: 12px; color: #6B7280">Treasury &amp; Retail Analytics</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Shared</div>
+<a href="Main.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model inventory</a>
+<a href="ModelDetail.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model detail</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Product Owner</div>
+<a href="POBacklog.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Backlog &amp; progress</a>
+<a href="PORequest.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Request intake</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Stakeholders</div>
+<a href="StakeholderDashboard.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Results dashboard</a>
+<a href="StakeholderScenario.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Scenario &amp; what-if</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">SMEs</div>
+<a href="SMEReview.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Review &amp; sign-off</a>
+<a href="SMEStress.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #E6F4F2; color: #0F5F58; font-weight: 600">Stress builder</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Data science</div>
+<a href="DSMonitoring.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model monitoring</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Risk &amp; Compliance</div>
+<a href="Regulatory.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Regulatory &amp; compliance</a></div>
+<div style="margin-top: auto; font-size: 12px; color: #6B7280; padding: 0 12px">Signed in as A. Banerjee · Treasury SME</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-size: 28px; font-weight: 700">Stress scenario builder</h1><p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">Define a shock, see its impact on liquidity, margin and value. Illustrative numbers.</p></div>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: none; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">Submit to Risk for review</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 14px; font-weight: 600; padding: 0 0 10px">1. Type of shock</legend>
+<button type="button" aria-pressed="{{p1}}" onClick="{{pickRate}}" style="{{s1}}"><span style="font-weight: 600">Rate spike</span><span style="font-size: 13px; color: #4B5563">Sudden base-rate rise, savers chase higher rates</span></button>
+<button type="button" aria-pressed="{{p2}}" onClick="{{pickRun}}" style="{{s2}}"><span style="font-weight: 600">Deposit run</span><span style="font-size: 13px; color: #4B5563">Loss of confidence, fast digital outflows</span></button>
+<button type="button" aria-pressed="{{p3}}" onClick="{{pickHouse}}" style="{{s3}}"><span style="font-weight: 600">House price fall</span><span style="font-size: 13px; color: #4B5563">Fewer remortgages, slower prepayment</span></button>
+</fieldset>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 14px; font-weight: 600; padding: 0 0 10px">2. Severity</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><button type="button" aria-pressed="{{q1}}" onClick="{{sevMild}}" style="{{v1}}">Mild</button><button type="button" aria-pressed="{{q2}}" onClick="{{sevMod}}" style="{{v2}}">Moderate</button><button type="button" aria-pressed="{{q3}}" onClick="{{sevSev}}" style="{{v3}}">Severe</button></div></fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">3. Duration<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>30 days</option><option>90 days</option><option>12 months</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Scenario name<input type="text" value="{{name}}" style="height: 44px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+</section>
+<section style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: {{bannerBg}}; border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; font-weight: 600; color: {{bannerInk}}">{{bannerTitle}}</div><div style="font-size: 15px; color: {{bannerInk}}">{{bannerText}}</div></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 40%">Measure</th><th scope="col" style="width: 20%; text-align: right">Today</th><th scope="col" style="width: 20%; text-align: right">Under stress</th><th scope="col" style="width: 20%; text-align: right">Limit</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">Liquidity coverage ratio</th><td style="text-align: right">168%</td><td style="text-align: right; font-weight: 700; color: {{lcrColor}}">{{lcr}}</td><td style="text-align: right">110%</td></tr>
+<tr><th scope="row" style="font-weight: 500">Retail deposit outflow</th><td style="text-align: right">—</td><td style="text-align: right; font-weight: 700">{{outflow}}</td><td style="text-align: right">—</td></tr>
+<tr><th scope="row" style="font-weight: 500">Mortgage prepayment (CPR)</th><td style="text-align: right">8.6%</td><td style="text-align: right; font-weight: 700">{{cpr}}</td><td style="text-align: right">—</td></tr>
+<tr><th scope="row" style="font-weight: 500">NII, 12 months</th><td style="text-align: right">£1,240m</td><td style="text-align: right; font-weight: 700">{{nii}}</td><td style="text-align: right">−£150m</td></tr>
+<tr><th scope="row" style="font-weight: 500">Economic value of equity (EVE)</th><td style="text-align: right">—</td><td style="text-align: right; font-weight: 700; color: {{eveColor}}">{{eve}}</td><td style="text-align: right">−£300m</td></tr>
+</tbody>
+</table>
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px">Models used in this run</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="ModelDetail.dc.html" style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; font-size: 13px; text-decoration: none">Deposit beta v1.8</a><span style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; font-size: 13px">NMD core / volatile v2.4</span><span style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; font-size: 13px">Runoff curves v3.0 (in validation)</span><span style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; font-size: 13px">Mortgage prepayment v3.1</span></div></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { type: 'run', sev: 2 }; }
+renderVals() {
+const { type, sev } = this.state;
+const k = [0, 1, 2, 3.5][sev];
+const base = { rate: { out: 2.1, lcr: 6, cpr: -1.5, nii: -12, eve: -85 }, run: { out: 8, lcr: 35, cpr: 0, nii: -20, eve: -10 }, house: { out: 0.5, lcr: 3, cpr: -2.0, nii: -5, eve: -30 } }[type];
+const lcrV = 168 - base.lcr * k, eveV = base.eve * k, niiV = 1240 + base.nii * k, cprV = 8.6 + base.cpr * k;
+const breach = lcrV < 110 || eveV < -300;
+const typeOn = 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 60px; padding: 10px 14px; border-radius: 8px; border: 2px solid #0F766E; background: #E6F4F2; font: inherit; font-size: 14px; text-align: left; color: #111827';
+const typeOff = 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 60px; padding: 10px 14px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; text-align: left; color: #111827';
+const sevOn = 'height: 44px; border-radius: 8px; border: 2px solid #0F766E; background: #E6F4F2; color: #0F5F58; font: inherit; font-size: 14px; font-weight: 600';
+const sevOff = 'height: 44px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; font: inherit; font-size: 14px';
+const names = { rate: 'Rate spike', run: 'Deposit run', house: 'House price fall' };
+const sevNames = ['', 'mild', 'moderate', 'severe'];
+return {
+pickRate: () => this.setState({ type: 'rate' }), pickRun: () => this.setState({ type: 'run' }), pickHouse: () => this.setState({ type: 'house' }),
+sevMild: () => this.setState({ sev: 1 }), sevMod: () => this.setState({ sev: 2 }), sevSev: () => this.setState({ sev: 3 }),
+s1: type === 'rate' ? typeOn : typeOff, s2: type === 'run' ? typeOn : typeOff, s3: type === 'house' ? typeOn : typeOff,
+p1: String(type === 'rate'), p2: String(type === 'run'), p3: String(type === 'house'),
+v1: sev === 1 ? sevOn : sevOff, v2: sev === 2 ? sevOn : sevOff, v3: sev === 3 ? sevOn : sevOff,
+q1: String(sev === 1), q2: String(sev === 2), q3: String(sev === 3),
+name: names[type] + ' — ' + sevNames[sev],
+lcr: lcrV.toFixed(0) + '%', lcrColor: lcrV < 110 ? '#B91C1C' : '#111827',
+outflow: (base.out * k).toFixed(1) + '%', cpr: cprV.toFixed(1) + '%',
+nii: '£' + niiV.toFixed(0) + 'm', eve: (eveV < 0 ? '−£' : '£') + Math.abs(eveV).toFixed(0) + 'm', eveColor: eveV < -300 ? '#B91C1C' : '#111827',
+bannerBg: breach ? '#FEE2E2' : '#DCFCE7', bannerInk: breach ? '#7F1D1D' : '#14532D',
+bannerTitle: breach ? 'Limit breached' : 'Within limits',
+bannerText: breach ? 'This ' + sevNames[sev] + ' ' + names[type].toLowerCase() + ' takes at least one measure past its limit. Escalate to ALCO.' : 'This ' + sevNames[sev] + ' ' + names[type].toLowerCase() + ' stays inside liquidity and IRRBB limits.'
+};
+}
+}
+</script>
+</body>
+</html>

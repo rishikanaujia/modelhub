@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backlog and progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F6F8}
+a{color:#0F766E}a:hover{color:#115E59}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E5E7EB;border-radius:10px;background:#fff}
+.t th,.t td{padding:10px 14px;border-bottom:1px solid #E5E7EB;text-align:left;font-size:14px}
+.t thead th{background:#F9FAFB;font-size:12px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:.04em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6F8">
+<nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #0F766E"></div><div><div style="font-weight: 700; font-size: 16px">ModelHub</div><div style="font-size: 12px; color: #6B7280">Treasury &amp; Retail Analytics</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Shared</div>
+<a href="Main.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model inventory</a>
+<a href="ModelDetail.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model detail</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Product Owner</div>
+<a href="POBacklog.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #E6F4F2; color: #0F5F58; font-weight: 600">Backlog &amp; progress</a>
+<a href="PORequest.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Request intake</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Stakeholders</div>
+<a href="StakeholderDashboard.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Results dashboard</a>
+<a href="StakeholderScenario.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Scenario &amp; what-if</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">SMEs</div>
+<a href="SMEReview.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Review &amp; sign-off</a>
+<a href="SMEStress.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Stress builder</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Data science</div>
+<a href="DSMonitoring.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model monitoring</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Risk &amp; Compliance</div>
+<a href="Regulatory.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Regulatory &amp; compliance</a></div>
+<div style="margin-top: auto; font-size: 12px; color: #6B7280; padding: 0 12px">Signed in as Priya S. · Product Owner</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-size: 28px; font-weight: 700">Backlog &amp; progress</h1><p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">Q1 2027 roadmap · prioritised by regulatory deadline, business value and model health.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Leadership summary</button><a href="PORequest.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Review new requests (3)</a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">On track</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; color: #166534">9</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">At risk</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; color: #C2410C">3</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Blocked</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; color: #B91C1C">2</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Regulatory deadlines this quarter</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">4</div></div>
+</div>
+<section aria-label="Roadmap board" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: start">
+<div style="background: #EEF0F3; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; color: #374151">Requested · 3</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">Notice-account migration model</div><div style="font-size: 12px; color: #4B5563">Product · Savings team</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #F3F4F6; font-size: 12px">Medium</span></div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">NII sensitivity dashboard for ALCO</div><div style="font-size: 12px; color: #4B5563">Finance</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #F3F4F6; font-size: 12px">Low</span></div></div>
+</div>
+<div style="background: #EEF0F3; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; color: #374151">Prioritised · 2</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">Recalibrate savings deposit beta</div><div style="font-size: 12px; color: #4B5563">Treasury · due 15 Jan</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">High</span><span style="padding: 2px 8px; border-radius: 6px; background: #E0E7FF; color: #3730A3; font-size: 12px">IRRBB</span></div></div>
+</div>
+<div style="background: #EEF0F3; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; color: #374151">In build · 3</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">End-of-fixed-term retention</div><div style="font-size: 12px; color: #4B5563">Mortgages · due 31 Jan</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">High</span><span style="padding: 2px 8px; border-radius: 6px; background: #FFEDD5; color: #9A3412; font-size: 12px; font-weight: 600">At risk</span></div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">Cross-sell propensity</div><div style="font-size: 12px; color: #4B5563">Product · due 28 Feb</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #F3F4F6; font-size: 12px">Medium</span></div></div>
+</div>
+<div style="background: #EEF0F3; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; color: #374151">In validation · 2</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">Mortgage prepayment v3.1</div><div style="font-size: 12px; color: #4B5563">Treasury · due 20 Jan</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">High</span><span style="padding: 2px 8px; border-radius: 6px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">Blocked</span></div></div>
+</div>
+<div style="background: #EEF0F3; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; color: #374151">Done · 4</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">NMD core / volatile split v2.4</div><div style="font-size: 12px; color: #4B5563">Treasury · accepted 12 Sep</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 6px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Accepted</span></div></div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px">Dependencies &amp; blockers</h2>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 760px">
+<thead><tr><th scope="col" style="width: 30%">Item</th><th scope="col" style="width: 22%">Waiting on</th><th scope="col" style="width: 18%">Owner</th><th scope="col" style="width: 14%">Since</th><th scope="col" style="width: 16%">Impact</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">Mortgage prepayment v3.1</th><td>Model Validation sign-off</td><td>K. Shah</td><td>9 days</td><td style="color: #B91C1C; font-weight: 600">Blocks Jan hedge</td></tr>
+<tr><th scope="row" style="font-weight: 500">End-of-fixed-term retention</th><td>Product switch data feed</td><td>Engineering</td><td>5 days</td><td style="color: #C2410C; font-weight: 600">2-week slip</td></tr>
+<tr><th scope="row" style="font-weight: 500">Recalibrate savings beta</th><td>SME review slot</td><td>A. Banerjee</td><td>2 days</td><td>Low</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

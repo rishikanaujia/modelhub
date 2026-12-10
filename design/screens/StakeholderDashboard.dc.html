@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Results dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F6F8}
+a{color:#0F766E}a:hover{color:#115E59}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E5E7EB;border-radius:10px;background:#fff}
+.t th,.t td{padding:10px 14px;border-bottom:1px solid #E5E7EB;text-align:left;font-size:14px}
+.t thead th{background:#F9FAFB;font-size:12px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:.04em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6F8">
+<nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #0F766E"></div><div><div style="font-weight: 700; font-size: 16px">ModelHub</div><div style="font-size: 12px; color: #6B7280">Treasury &amp; Retail Analytics</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Shared</div>
+<a href="Main.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model inventory</a>
+<a href="ModelDetail.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model detail</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Product Owner</div>
+<a href="POBacklog.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Backlog &amp; progress</a>
+<a href="PORequest.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Request intake</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Stakeholders</div>
+<a href="StakeholderDashboard.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #E6F4F2; color: #0F5F58; font-weight: 600">Results dashboard</a>
+<a href="StakeholderScenario.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Scenario &amp; what-if</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">SMEs</div>
+<a href="SMEReview.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Review &amp; sign-off</a>
+<a href="SMEStress.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Stress builder</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Data science</div>
+<a href="DSMonitoring.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model monitoring</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Risk &amp; Compliance</div>
+<a href="Regulatory.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Regulatory &amp; compliance</a></div>
+<div style="margin-top: auto; font-size: 12px; color: #6B7280; padding: 0 12px">Signed in as J. Clarke · Treasury</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-size: 28px; font-weight: 700">Balance sheet behaviour — November 2026</h1><p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">Executive summary for ALCO. Sample data.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Export ALCO pack</button><a href="StakeholderScenario.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Run a scenario</a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Retail deposits</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">£48.2bn</div><div style="font-size: 13px; color: #166534; margin-top: 4px">+1.4% vs Oct</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Core (stable) share</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">72%</div><div style="font-size: 13px; color: #4B5563; margin-top: 4px">unchanged</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Weighted deposit beta</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">0.38</div><div style="font-size: 13px; color: #C2410C; margin-top: 4px">+0.04 vs Q3</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">NII impact, +100bp</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">+£41m</div><div style="font-size: 13px; color: #4B5563; margin-top: 4px">12-month horizon</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Mortgage prepayment (CPR)</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">8.6%</div><div style="font-size: 13px; color: #166534; margin-top: 4px">−0.5 pts vs forecast</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B5563; flex: 1 1 160px">Product<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF"><option>All savings</option><option>Easy-access</option><option>Notice</option><option>ISA</option><option>Current accounts</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B5563; flex: 1 1 160px">Segment<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF"><option>All customers</option><option>Mass market</option><option>Affluent</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B5563; flex: 1 1 160px">Period<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF"><option>Last 12 months</option><option>Last 24 months</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B5563; flex: 1 1 160px">Rate scenario<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF"><option>Base case</option><option>+100bp</option><option>−100bp</option></select></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-size: 16px">Deposit runoff — share of balance remaining</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4B5563">Core balances run off slowly; volatile balances leave within a year.</p></div>
+<svg viewBox="0 0 520 220" role="img" aria-label="Runoff curves: core balances fall to about 60% over 10 years, volatile to near zero within 1 year" style="width: 100%; height: auto">
+<line x1="40" y1="190" x2="510" y2="190" stroke="#D1D5DB"/><line x1="40" y1="20" x2="40" y2="190" stroke="#D1D5DB"/>
+<line x1="40" y1="105" x2="510" y2="105" stroke="#F3F4F6"/>
+<text x="8" y="24" font-size="11" fill="#4B5563">100%</text><text x="14" y="109" font-size="11" fill="#4B5563">50%</text><text x="22" y="194" font-size="11" fill="#4B5563">0%</text>
+<text x="40" y="210" font-size="11" fill="#4B5563">0</text><text x="270" y="210" font-size="11" fill="#4B5563">5 yrs</text><text x="480" y="210" font-size="11" fill="#4B5563">10 yrs</text>
+<polyline fill="none" stroke="#0F766E" stroke-width="3" points="40,20 87,34 134,46 181,57 228,67 275,76 322,84 369,91 416,97 463,103 510,108"/>
+<polyline fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="6 4" points="40,20 60,80 80,130 100,160 130,180 180,188 510,190"/>
+<text x="400" y="92" font-size="12" font-weight="600" fill="#0F766E">Core</text><text x="110" y="150" font-size="12" font-weight="600" fill="#C2410C">Volatile</text>
+</svg>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-size: 16px">Deposit beta by product</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4B5563">Share of a base-rate rise we pass on to customers.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Notice accounts</span><span style="font-weight: 600">0.61</span></div><div style="height: 12px; background: #F3F4F6; border-radius: 6px"><div style="width: 61%; height: 100%; background: #0F766E; border-radius: 6px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>ISA</span><span style="font-weight: 600">0.55</span></div><div style="height: 12px; background: #F3F4F6; border-radius: 6px"><div style="width: 55%; height: 100%; background: #0F766E; border-radius: 6px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Easy-access savings</span><span style="font-weight: 600">0.42</span></div><div style="height: 12px; background: #F3F4F6; border-radius: 6px"><div style="width: 42%; height: 100%; background: #0F766E; border-radius: 6px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Current accounts</span><span style="font-weight: 600">0.12</span></div><div style="height: 12px; background: #F3F4F6; border-radius: 6px"><div style="width: 12%; height: 100%; background: #0F766E; border-radius: 6px"></div></div></div>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px">What changed this month</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">Measure</th><th scope="col" style="width: 16%; text-align: right">Actual</th><th scope="col" style="width: 16%; text-align: right">Forecast</th><th scope="col" style="width: 34%">Why</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">Easy-access balances</th><td style="text-align: right">£14.1bn</td><td style="text-align: right">£14.6bn</td><td>Outflow to competitor 4.5% rates</td></tr>
+<tr><th scope="row" style="font-weight: 500">Fixed-term maturities retained</th><td style="text-align: right">78%</td><td style="text-align: right">74%</td><td>New 1-year bond pricing</td></tr>
+<tr><th scope="row" style="font-weight: 500">Mortgages reaching fixed-term end</th><td style="text-align: right">3,420</td><td style="text-align: right">3,300</td><td>2021 cohort maturing</td></tr>
+</tbody>
+</table>
+</section>
+<section style="flex: 2 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px">Ask about these results</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B5563">Your question<input type="text" value="Why did savings deposit beta go up this quarter?" style="height: 44px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #111827"></label>
+<div style="background: #F0FDFA; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.55">Mostly easy-access accounts: we matched two competitor rate rises in Sep–Oct, lifting its beta from 0.36 to 0.42. Notice and ISA betas barely moved. <span style="color: #0F5F58; font-weight: 600">Sources: Deposit beta v1.8, Oct rate log.</span></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Step,Who,What happens
+1,Stakeholders,Raise needs
+2,Product Owner,Turns the need into a prioritised backlog item with acceptance criteria
+3,SMEs,Shape the modelling approach and check it makes business sense
+4,Data scientists,Build the model
+5,Model Validation,Reviews the model independently
+6,Product Owner,Accepts it; it goes into production
+7,ALCO / leadership,Receive results and make decisions

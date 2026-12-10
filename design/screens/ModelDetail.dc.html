@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F6F8}
+a{color:#0F766E}a:hover{color:#115E59}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E5E7EB;border-radius:10px;background:#fff}
+.t th,.t td{padding:10px 14px;border-bottom:1px solid #E5E7EB;text-align:left;font-size:14px}
+.t thead th{background:#F9FAFB;font-size:12px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:.04em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6F8">
+<nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #0F766E"></div><div><div style="font-weight: 700; font-size: 16px">ModelHub</div><div style="font-size: 12px; color: #6B7280">Treasury &amp; Retail Analytics</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Shared</div>
+<a href="Main.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model inventory</a>
+<a href="ModelDetail.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #E6F4F2; color: #0F5F58; font-weight: 600">Model detail</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Product Owner</div>
+<a href="POBacklog.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Backlog &amp; progress</a>
+<a href="PORequest.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Request intake</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Stakeholders</div>
+<a href="StakeholderDashboard.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Results dashboard</a>
+<a href="StakeholderScenario.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Scenario &amp; what-if</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">SMEs</div>
+<a href="SMEReview.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Review &amp; sign-off</a>
+<a href="SMEStress.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Stress builder</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Data science</div>
+<a href="DSMonitoring.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model monitoring</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Risk &amp; Compliance</div>
+<a href="Regulatory.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Regulatory &amp; compliance</a></div>
+<div style="margin-top: auto; font-size: 12px; color: #6B7280; padding: 0 12px">Signed in as Priya S. · Product Owner</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 13px; color: #4B5563"><a href="Main.dc.html" style="text-decoration: none">Model inventory</a> / Deposit beta — savings</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 28px; font-weight: 700">Deposit beta — savings</h1><span style="padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Live</span><span style="padding: 3px 10px; border-radius: 999px; background: #FFEDD5; color: #9A3412; font-size: 12px; font-weight: 600">Drift alert</span></div>
+<div style="font-size: 14px; color: #4B5563">v1.8 · Owner R. Iyer · SME A. Banerjee (Treasury) · Last validated 02 Jun 2026 · Next review 02 Jan 2027</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Export</button><button style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Compare versions</button><a href="SMEReview.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Send for SME review</a></div>
+</div>
+<div role="tablist" aria-label="Model sections" style="display: flex; gap: 4px; border-bottom: 1px solid #E5E7EB; flex-wrap: wrap">
+<button role="tab" aria-selected="true" style="height: 44px; padding: 0 16px; border: none; border-bottom: 2px solid #0F766E; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #0F5F58">Overview</button>
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: none; background: none; font: inherit; font-size: 14px; color: #4B5563">Results</button>
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: none; background: none; font: inherit; font-size: 14px; color: #4B5563">Documentation</button>
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: none; background: none; font: inherit; font-size: 14px; color: #4B5563">Monitoring</button>
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: none; background: none; font: inherit; font-size: 14px; color: #4B5563">Audit trail</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 28px">
+<div><h2 style="margin: 0 0 6px; font-size: 13px; color: #4B5563; font-weight: 600">Purpose</h2><p style="margin: 0; font-size: 14px; line-height: 1.5">Estimates how much of a Bank of England rate change is passed on to savings customers, by product.</p></div>
+<div><h2 style="margin: 0 0 6px; font-size: 13px; color: #4B5563; font-weight: 600">Data used</h2><p style="margin: 0; font-size: 14px; line-height: 1.5">Monthly savings balances and rates 2010–2026, base rate, competitor rate panel.</p></div>
+<div><h2 style="margin: 0 0 6px; font-size: 13px; color: #4B5563; font-weight: 600">Methodology</h2><p style="margin: 0; font-size: 14px; line-height: 1.5">Error-correction regression with lagged pass-through, segmented by product and balance band.</p></div>
+<div><h2 style="margin: 0 0 6px; font-size: 13px; color: #4B5563; font-weight: 600">Known limitations</h2><p style="margin: 0; font-size: 14px; line-height: 1.5">Few rising-rate periods in history; beta capped at 0.85 by SME override.</p></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h2 style="margin: 0; font-size: 16px">Key results</h2><span style="font-size: 13px; color: #4B5563">Deposit beta by product</span></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 40%">Product</th><th scope="col" style="width: 20%; text-align: right">Beta</th><th scope="col" style="width: 20%; text-align: right">Lag (months)</th><th scope="col" style="width: 20%; text-align: right">Change vs v1.7</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">Easy-access savings</th><td style="text-align: right">0.42</td><td style="text-align: right">3</td><td style="text-align: right; color: #C2410C">+0.06</td></tr>
+<tr><th scope="row" style="font-weight: 500">Notice accounts</th><td style="text-align: right">0.61</td><td style="text-align: right">2</td><td style="text-align: right">+0.02</td></tr>
+<tr><th scope="row" style="font-weight: 500">ISA</th><td style="text-align: right">0.55</td><td style="text-align: right">2</td><td style="text-align: right">+0.03</td></tr>
+<tr><th scope="row" style="font-weight: 500">Current accounts (interest-bearing)</th><td style="text-align: right">0.12</td><td style="text-align: right">6</td><td style="text-align: right">0.00</td></tr>
+</tbody>
+</table>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px">Discussion</h2>
+<div style="display: flex; gap: 12px"><div aria-hidden="true" style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #CCFBF1; color: #0F5F58; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">AB</div><div><div style="font-size: 13px; font-weight: 600">A. Banerjee · SME <span style="font-weight: 400; color: #6B7280">· 2 days ago</span></div><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">Easy-access beta jump looks driven by the March competitor repricing. Suggest re-running with that month excluded before sign-off.</p></div></div>
+<div style="display: flex; gap: 12px"><div aria-hidden="true" style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #E0E7FF; color: #3730A3; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">RI</div><div><div style="font-size: 13px; font-weight: 600">R. Iyer · Data scientist <span style="font-weight: 400; color: #6B7280">· 1 day ago</span></div><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">Done — beta moves to 0.39 without March. Results tab updated.</p></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B5563">Add a comment<textarea rows="2" placeholder="Write a comment, @mention someone" style="border: 1px solid #D1D5DB; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px; resize: vertical"></textarea></label>
+</section>
+</div>
+<aside style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px">Approvals</h2>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Data scientist build</span><span style="color: #166534; font-weight: 600">Done</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>SME sense-check</span><span style="color: #166534; font-weight: 600">Approved</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Model Validation</span><span style="color: #166534; font-weight: 600">Approved</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>PO acceptance</span><span style="color: #166534; font-weight: 600">Accepted</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Drift re-review</span><span style="color: #9A3412; font-weight: 600">Open</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px">Regulatory use</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 4px 10px; border-radius: 6px; background: #F3F4F6; font-size: 13px">IRRBB — EVE / NII</span><span style="padding: 4px 10px; border-radius: 6px; background: #F3F4F6; font-size: 13px">FTP</span><span style="padding: 4px 10px; border-radius: 6px; background: #F3F4F6; font-size: 13px">Liquidity stress</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px">Audit trail</h2>
+<div style="font-size: 13px; line-height: 1.5; border-left: 2px solid #E5E7EB; padding-left: 12px"><div style="font-weight: 600">Drift alert raised</div><div style="color: #4B5563">Monitoring job · 08 Dec 2026, 06:00</div></div>
+<div style="font-size: 13px; line-height: 1.5; border-left: 2px solid #E5E7EB; padding-left: 12px"><div style="font-weight: 600">Beta cap 0.85 overridden</div><div style="color: #4B5563">A. Banerjee · 14 Jun 2026 · reason recorded</div></div>
+<div style="font-size: 13px; line-height: 1.5; border-left: 2px solid #E5E7EB; padding-left: 12px"><div style="font-weight: 600">v1.8 approved for production</div><div style="color: #4B5563">K. Shah (Validation) · 02 Jun 2026</div></div>
+<div style="font-size: 13px; line-height: 1.5; border-left: 2px solid #E5E7EB; padding-left: 12px"><div style="font-weight: 600">Documentation pack uploaded</div><div style="color: #4B5563">R. Iyer · 28 May 2026</div></div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

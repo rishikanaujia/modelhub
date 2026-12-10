@@ -1,0 +1,15 @@
+Activity,Product Owner,SMEs,Data scientists,Model Validation,Treasury / ALM,Engineering / IT,ALCO / leadership
+Problem framing & prioritisation,A/R,C,C,I,C,-,I
+Data sourcing & pipelines,I,C,A,I,I,R,-
+Feature engineering,I,C,A/R,-,-,C,-
+Model design & methodology,I,C,A/R,C,C,-,-
+Model build & testing,I,C,A/R,-,-,-,-
+Business sense-check of results,I,A/R,C,-,C,-,-
+Model documentation,A,C,R,I,-,-,-
+Independent validation,I,C,C,A/R,-,-,-
+Regulatory compliance,A,R,C,C,I,-,I
+Deployment to production,A,-,C,I,I,R,-
+Monitoring & retraining,A,C,R,C,I,C,-
+Dashboards & reporting,A,C,R,-,C,C,I
+Acceptance of deliverables,A/R,C,I,C,C,-,-
+Business decisions on outputs,I,C,I,-,R,-,A

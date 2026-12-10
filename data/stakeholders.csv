@@ -1,0 +1,9 @@
+Stakeholder,Role type,What they need from the project,Their role
+Treasury / ALM,Main user,"Deposit runoff curves, deposit beta, behavioural maturity profiles","Uses the outputs to hedge interest-rate risk, manage liquidity and set FTP"
+"Risk (Market, Liquidity, Credit)",User,"Stress test results, IRRBB numbers, IFRS 9 inputs",Uses the outputs for risk limits and regulatory reports
+Model Risk / Validation,Gatekeeper,"Documentation, testing evidence, clear model explanations",Independently checks the models; nothing goes live without their sign-off
+Product / Mortgages / Savings teams,User,"Churn, retention, pricing insights, cross-sell targets",Uses the outputs to price products and plan retention campaigns
+Finance,User,"Net interest margin forecasts, balance sheet projections",Uses the forecasts in budgeting and planning
+Engineering / Data / IT,Enabler,"Clear data requirements, deployment specs",Provides data pipelines and platforms and runs the models in production
+Compliance / Regulators (PRA),Indirect,"Models that meet IRRBB, Basel and IFRS 9 rules",Their rules shape how models are built
+"Senior leadership (CFO, Treasurer, ALCO)",Sponsor,Summaries and decisions,Fund the project and act on the results

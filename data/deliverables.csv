@@ -1,0 +1,17 @@
+Deliverable,Area,Main techniques,Main users
+NMD core / volatile split,Deposits,"Time-series analysis, statistical decomposition",Treasury / ALM
+Deposit runoff / attrition curves,Deposits,"Survival analysis, hazard models","Treasury / ALM, Liquidity Risk"
+Deposit beta estimation,Deposits,"Regression, time-series models on rate history","Treasury / ALM, FTP"
+Deposit migration model,Deposits,Transition / multinomial models,"Treasury, Product"
+Balance forecasting,Deposits,Time-series forecasting,"Treasury, Finance"
+Mortgage prepayment model,Mortgages,"Survival / hazard models, gradient boosting","Treasury / ALM, Risk"
+End-of-fixed-term retention model,Mortgages,"Classification (XGBoost, LightGBM)",Mortgages product team
+Credit-risk inputs,Risk,PD / LGD models for IFRS 9,"Credit Risk, Finance"
+Churn model,Customer,"Classification, survival analysis",Product teams
+Cross-sell propensity model,Customer,Classification (tree-based models),"Product, Marketing"
+Segmentation & CLV,Customer,"Clustering, CLV models","Product, Marketing"
+Data pipelines & feature store,Platform,"PySpark, SQL, Hive","Data scientists, Engineering"
+Model monitoring & retraining framework,Governance,"Drift checks, back-testing, MLOps","Model Validation, Data scientists"
+Model documentation packs,Governance,"Methodology write-ups, test evidence","Model Validation, Regulators"
+Dashboards,Reporting,Power BI / Tableau,"Treasury, Risk, Product, ALCO"
+GenAI tools,Productivity,"LLMs, LangChain, Azure OpenAI","Data scientists, business users"

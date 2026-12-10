@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Request intake and acceptance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F6F8}
+a{color:#0F766E}a:hover{color:#115E59}
+input[type=checkbox]{width:20px;height:20px;accent-color:#0F766E;margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6F8">
+<nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #0F766E"></div><div><div style="font-weight: 700; font-size: 16px">ModelHub</div><div style="font-size: 12px; color: #6B7280">Treasury &amp; Retail Analytics</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Shared</div>
+<a href="Main.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model inventory</a>
+<a href="ModelDetail.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model detail</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Product Owner</div>
+<a href="POBacklog.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Backlog &amp; progress</a>
+<a href="PORequest.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #E6F4F2; color: #0F5F58; font-weight: 600">Request intake</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Stakeholders</div>
+<a href="StakeholderDashboard.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Results dashboard</a>
+<a href="StakeholderScenario.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Scenario &amp; what-if</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">SMEs</div>
+<a href="SMEReview.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Review &amp; sign-off</a>
+<a href="SMEStress.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Stress builder</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Data science</div>
+<a href="DSMonitoring.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model monitoring</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Risk &amp; Compliance</div>
+<a href="Regulatory.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Regulatory &amp; compliance</a></div>
+<div style="margin-top: auto; font-size: 12px; color: #6B7280; padding: 0 12px">Signed in as Priya S. · Product Owner</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div><h1 style="margin: 0; font-size: 28px; font-weight: 700">Request intake &amp; acceptance</h1><p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">Stakeholders raise needs in one format; the PO accepts finished work against agreed criteria.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<form style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 18px">New request</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Request title<input type="text" value="Deposit beta for new fixed-rate bond product" style="height: 44px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Business problem<textarea rows="4" style="border: 1px solid #D1D5DB; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5; resize: vertical">Treasury needs pass-through and runoff assumptions for the 1-year bond launching in March, to set FTP and hedge sizing.</textarea></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Requesting team<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Treasury / ALM</option><option>Risk</option><option>Product</option><option>Finance</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Regulatory driver<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>IRRBB</option><option>IFRS 9</option><option>Basel / capital</option><option>Liquidity</option><option>None</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Needed by<input type="date" value="2027-03-01" style="height: 44px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Decision it supports<input type="text" value="FTP rate and hedge size" style="height: 44px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+</div>
+<fieldset style="border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 14px; font-weight: 500; padding: 0 0 8px">Urgency</legend>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 14px"><input type="radio" name="urg"> Low</label>
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 14px"><input type="radio" name="urg"> Medium</label>
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 2px solid #0F766E; border-radius: 8px; font-size: 14px; background: #E6F4F2"><input type="radio" name="urg" checked> High — regulatory</label>
+</div></fieldset>
+<div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap"><button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Save draft</button><button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: none; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">Submit to backlog</button></div>
+</form>
+<section style="flex: 2 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-size: 18px">Acceptance checklist</h2><p style="margin: 6px 0 0; font-size: 14px; color: #4B5563">NMD core / volatile split v2.5</p></div>
+<div style="height: 8px; border-radius: 999px; background: #E5E7EB; overflow: hidden"><div style="width: 67%; height: 100%; background: #0F766E"></div></div>
+<div style="font-size: 13px; color: #4B5563">4 of 6 criteria met</div>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4"><input type="checkbox" checked> Back-test error within agreed 5% band</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4"><input type="checkbox" checked> Results sense-checked by Treasury SME</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4"><input type="checkbox" checked> Documentation pack complete</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4"><input type="checkbox" checked> Dashboard view published for Treasury</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4"><input type="checkbox"> Model Validation sign-off</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4"><input type="checkbox"> Stakeholder acceptance (Treasury lead)</label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px"><button type="button" style="flex: 1 1 140px; height: 44px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Send back</button><button type="button" disabled style="flex: 1 1 140px; height: 44px; border-radius: 8px; border: none; background: #D1D5DB; color: #374151; font: inherit; font-size: 14px; font-weight: 600">Accept deliverable</button></div>
+<p style="margin: 0; font-size: 12px; color: #4B5563">Accept unlocks once every criterion is met.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Responsibility,What it means in this project
+Own the backlog,"Turn requests from Treasury, Risk and Product into prioritised work items"
+Set priorities,"Decide what is built first: regulatory deadlines, business value, model health"
+Define done,"Agree acceptance criteria: accuracy targets, documentation, dashboards, validation sign-off"
+Manage expectations,Handle conflicting requests and say no when needed
+Accept deliverables,Review outputs each sprint or milestone and confirm they meet business needs
+Report progress,Update senior leadership and governance committees
+What the PO does not do,Build models or make technical choices

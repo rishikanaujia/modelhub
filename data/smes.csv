@@ -1,0 +1,6 @@
+SME area,What they cover,Typical number,Usually based
+Treasury / ALM / IRRBB,"NMD modelling, deposit beta, FTP, liquidity, hedging, rate shocks",1 (often the most senior),Client side (UK) or offshore lead
+UK mortgages,"Prepayment, end-of-fixed-term behaviour, remortgaging, product rules",1,Offshore or client side
+Credit risk & regulation,"IFRS 9, Basel, PRA rules, validation and documentation",1 (can be part-time),Often client side (Model Risk)
+Retail banking / customer,"Churn, cross-sell, segmentation, CLV",0.5-1,Often the client's product team
+Rule of thumb,About 1 SME for every 3-5 data scientists,e.g. 10-15 modellers -> 3-4 SMEs,-

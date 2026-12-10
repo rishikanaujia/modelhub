@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenario and what-if</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F6F8}
+a{color:#0F766E}a:hover{color:#115E59}
+input[type=range]{width:100%;accent-color:#0F766E;height:28px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E5E7EB;border-radius:10px;background:#fff}
+.t th,.t td{padding:10px 14px;border-bottom:1px solid #E5E7EB;text-align:left;font-size:14px}
+.t thead th{background:#F9FAFB;font-size:12px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:.04em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6F8">
+<nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #0F766E"></div><div><div style="font-weight: 700; font-size: 16px">ModelHub</div><div style="font-size: 12px; color: #6B7280">Treasury &amp; Retail Analytics</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Shared</div>
+<a href="Main.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model inventory</a>
+<a href="ModelDetail.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model detail</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Product Owner</div>
+<a href="POBacklog.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Backlog &amp; progress</a>
+<a href="PORequest.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Request intake</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Stakeholders</div>
+<a href="StakeholderDashboard.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Results dashboard</a>
+<a href="StakeholderScenario.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #E6F4F2; color: #0F5F58; font-weight: 600">Scenario &amp; what-if</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">SMEs</div>
+<a href="SMEReview.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Review &amp; sign-off</a>
+<a href="SMEStress.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Stress builder</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Data science</div>
+<a href="DSMonitoring.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Model monitoring</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px">Risk &amp; Compliance</div>
+<a href="Regulatory.dc.html" style="padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #374151">Regulatory &amp; compliance</a></div>
+<div style="margin-top: auto; font-size: 12px; color: #6B7280; padding: 0 12px">Signed in as J. Clarke · Treasury</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div><h1 style="margin: 0; font-size: 28px; font-weight: 700">Scenario &amp; what-if</h1><p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">Move the base rate and competitor response to see the effect on deposits, pass-through and NII. Illustrative numbers.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 18px">Scenario inputs</h2>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"><span style="display: flex; justify-content: space-between"><span>Bank of England base rate change</span><span style="color: #0F5F58; font-weight: 700">{{shockLabel}}</span></span><input type="range" min="-200" max="300" step="25" value="{{shock}}" onChange="{{onShock}}"><span style="display: flex; justify-content: space-between; font-size: 12px; color: #4B5563; font-weight: 400"><span>−200bp</span><span>+300bp</span></span></label>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 14px; font-weight: 500; padding: 0 0 8px">Competitor response</legend>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" aria-pressed="{{calmPressed}}" onClick="{{setCalm}}" style="{{calmStyle}}">Follows the market</button><button type="button" aria-pressed="{{aggPressed}}" onClick="{{setAgg}}" style="{{aggStyle}}">Aggressive pricing</button></div></fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Horizon<select style="height: 44px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>12 months</option><option>24 months</option><option>36 months</option></select></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #4B5563">Saved scenarios</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{presetBase}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 13px">Base case</button><button type="button" onClick="{{presetUp}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 13px">+100bp parallel</button><button type="button" onClick="{{presetDown}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 13px">−100bp</button><button type="button" onClick="{{presetRun}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; font: inherit; font-size: 13px">2023-style rate race</button></div></div>
+<button type="button" style="height: 44px; border-radius: 8px; border: none; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">Save scenario &amp; share with ALCO</button>
+</section>
+<section style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Savings rate we pass on</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">{{passLabel}}</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Weighted deposit beta</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">{{betaLabel}}</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">Deposit flow</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; color: {{flowColor}}">{{flowLabel}}</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; color: #4B5563">NII impact, 12 months</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; color: {{niiColor}}">{{niiLabel}}</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px">Pass-through by product</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 40%">Product</th><th scope="col" style="width: 20%; text-align: right">Base beta</th><th scope="col" style="width: 20%; text-align: right">Scenario beta</th><th scope="col" style="width: 20%; text-align: right">Rate change</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">Notice accounts</th><td style="text-align: right">0.61</td><td style="text-align: right; font-weight: 600">{{b1}}</td><td style="text-align: right">{{r1}}</td></tr>
+<tr><th scope="row" style="font-weight: 500">ISA</th><td style="text-align: right">0.55</td><td style="text-align: right; font-weight: 600">{{b2}}</td><td style="text-align: right">{{r2}}</td></tr>
+<tr><th scope="row" style="font-weight: 500">Easy-access savings</th><td style="text-align: right">0.42</td><td style="text-align: right; font-weight: 600">{{b3}}</td><td style="text-align: right">{{r3}}</td></tr>
+<tr><th scope="row" style="font-weight: 500">Current accounts</th><td style="text-align: right">0.12</td><td style="text-align: right; font-weight: 600">{{b4}}</td><td style="text-align: right">{{r4}}</td></tr>
+</tbody>
+</table>
+</div>
+<div style="background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 10px; padding: 14px 18px; font-size: 14px; line-height: 1.55">{{summary}}</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { shock: 100, agg: false }; }
+renderVals() {
+const s = Number(this.state.shock), agg = this.state.agg;
+const sign = (v, d, u) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d) + u;
+const lift = s > 0 ? 0.02 * s / 100 : 0;
+const beta = Math.min(0.95, 0.38 + lift + (agg ? 0.05 : 0));
+const pass = beta * s / 100;
+const flowPct = s > 0 ? 1.8 * s / 100 + (agg ? 1.5 : 0) : 0.5 * s / 100;
+const flowBn = 48.2 * flowPct / 100;
+const nii = (s / 100) * 41 * (1 - beta) / 0.62 - (agg && s > 0 ? 8 : 0);
+const pb = (b, extra) => Math.min(0.95, b * (1 + (s > 0 ? 0.05 * s / 100 : 0)) + (agg ? extra : 0));
+const prods = [pb(0.61, 0.03), pb(0.55, 0.03), pb(0.42, 0.08), pb(0.12, 0.01)];
+const on = 'height: 44px; padding: 0 16px; border-radius: 8px; border: 2px solid #0F766E; background: #E6F4F2; color: #0F5F58; font: inherit; font-size: 14px; font-weight: 600';
+const off = 'height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; font: inherit; font-size: 14px';
+const v = {
+shock: s, shockLabel: sign(s, 0, 'bp'),
+onShock: (e) => this.setState({ shock: Number(e.target.value) }),
+setCalm: () => this.setState({ agg: false }), setAgg: () => this.setState({ agg: true }),
+calmStyle: agg ? off : on, aggStyle: agg ? on : off, calmPressed: agg ? 'false' : 'true', aggPressed: agg ? 'true' : 'false',
+presetBase: () => this.setState({ shock: 0, agg: false }), presetUp: () => this.setState({ shock: 100, agg: false }),
+presetDown: () => this.setState({ shock: -100, agg: false }), presetRun: () => this.setState({ shock: 250, agg: true }),
+passLabel: sign(pass, 2, '%'), betaLabel: beta.toFixed(2),
+flowLabel: (flowBn > 0 ? '−£' : flowBn < 0 ? '+£' : '£') + Math.abs(flowBn).toFixed(1) + 'bn', flowColor: flowBn > 0 ? '#B91C1C' : '#166534',
+niiLabel: (nii < 0 ? '−£' : nii > 0 ? '+£' : '£') + Math.abs(nii).toFixed(0) + 'm', niiColor: nii < 0 ? '#B91C1C' : '#166534',
+summary: s === 0 ? 'No rate change: balances and margins stay on the base-case path.' : 'A ' + sign(s, 0, 'bp') + ' move with ' + (agg ? 'aggressive competitor pricing' : 'competitors following the market') + ' means passing on about ' + sign(pass, 2, '%') + ' to savers, ' + (flowBn > 0 ? 'losing' : 'gaining') + ' about £' + Math.abs(flowBn).toFixed(1) + 'bn of deposits, and an NII change of ' + (nii < 0 ? '−£' : '+£') + Math.abs(nii).toFixed(0) + 'm over 12 months.'
+};
+prods.forEach((b, i) => { v['b' + (i + 1)] = b.toFixed(2); v['r' + (i + 1)] = sign(b * s / 100, 2, '%'); });
+return v;
+}
+}
+</script>
+</body>
+</html>
