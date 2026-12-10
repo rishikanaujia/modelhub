@@ -1,6 +1,6 @@
 # Codegeist 2026 submission: ModelHub for Jira
 
-Draft. Updated as the build progresses. Remaining: second-site install test, video URL.
+Draft. Updated as the build progresses. Remaining: Confluence test on second site, video URL. Second-site install verified 10 Dec (modelhub-judge-test: link install, panel, agents OK).
 
 ## Description
 **Tagline:** Model governance for UK banks, inside Jira: agents do the work, named people make the decisions.
@@ -45,6 +45,7 @@ All model figures in the app are illustrative sample data.
 ## Install for judges
 - Installation link: copy from the developer console, Distribution page (Sharing with anyone is on). Paste it into the Devpost form.
 - The link installs the production version deployed at the time shown on that page. After a new production deploy, check whether the link needs **Generate new link**.
+- The site needs Jira **and Confluence** before you open the link; tick **Confluence** in the install dialog. If Confluence is added later, open the link again to connect it.
 - After installing: Jira is installed first; then connect Confluence when prompted (needed for the Documentation agent). Create a Confluence space with key `MD`, or name a space when asking the Documentation agent.
 - Rovo must be enabled on the site (Atlassian Administration, Rovo settings).
 - Judges need **two people** to run the full approval chain: Model Validation must differ from the model builder (separation of duties). Invite a second user (free sites allow this), make them model builder, and use your own account for SME, Validation and Product Owner. The second user only needs to act if Validation requests changes.
