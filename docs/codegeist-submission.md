@@ -1,6 +1,6 @@
 # Codegeist 2026 submission: ModelHub for Jira
 
-Draft. Updated as the build progresses. Remaining: install link for judges, video URL.
+Draft. Updated as the build progresses. Remaining: second-site install test, video URL.
 
 ## Description
 **Tagline:** Model governance for UK banks, inside Jira: agents do the work, named people make the decisions.
@@ -35,6 +35,12 @@ All model figures in the app are illustrative sample data.
 - Multi-product app: Jira required, Confluence optional (one installation; the Documentation agent writes to Confluence through it).
 - Scopes: `storage:app`, `read:jira-work`, `read:space:confluence`, `write:page:confluence`.
 - Tests: 17 unit tests (`npm test`) over governance rules and the agent content builders.
+
+## Install for judges
+- Installation link: copy from the developer console, Distribution page (Sharing with anyone is on). Paste it into the Devpost form.
+- The link installs the production version deployed at the time shown on that page. After a new production deploy, check whether the link needs **Generate new link**.
+- After installing: Jira is installed first; then connect Confluence when prompted (needed for the Documentation agent). Create a Confluence space with key `MD`, or name a space when asking the Documentation agent.
+- Privacy policy: https://github.com/rishikanaujia/modelhub/blob/main/PRIVACY.md. Support: https://github.com/rishikanaujia/modelhub/issues
 
 ## Install steps (developer)
 ```

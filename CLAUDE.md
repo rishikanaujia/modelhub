@@ -15,7 +15,7 @@ The existing engine is ZiStats at `../zistats_new` (FastAPI + Celery, agent work
 - Submission needs: public YouTube demo under 5 minutes, install link judges can use, setup instructions, description, technology statement.
 - Judged equally on: technical implementation, design, potential impact, innovation, presentation.
 - Developer site: https://rishi-modelhub.atlassian.net (Jira + Confluence + JSM).
-- GitHub: https://github.com/rishikanaujia/modelhub (private for now).
+- GitHub: https://github.com/rishikanaujia/modelhub (public).
 
 ## What to build: "ModelHub for Jira" (Forge app in `forge-app/`)
 1. **Model request in Jira**: a Model Request issue (or a label/issue type on a project) for asks like "Deposit beta for savings".
